@@ -22,35 +22,55 @@ def colorOutput(letter):
 
 # roygbv
 
-robotpath = open("day2.txt").read()
+            #starting
+robotpath = "r" + open("day2.txt").read()
+robotpathWithAddedLetters = robotpath
 
 allPossiblePaths = {
-    "r": "roygbv",
-    "o": "oygbvr",
-    "y": "ygbvro",
-    "g": "gvroby",
-    "b": "bvrogy",
-    "v": "vrogyb"
+    "r": "oygbvr",
+    "o": "ygbvro",
+    "y": "gbvroy",
+    "g": "bvroyg",
+    "b": "vroygb",
+    "v": "roygbv"
 }
 
-
-numOfSteps = 0
-
+quantityOfNumbersInserted = 0
 for i in range(0, len(robotpath)):
     currentLetter = robotpath[i]
-    print(colorOutput(currentLetter))
-    print(currentLetter)
-    if i + 1 < len(robotpath):
-        letterAfter = robotpath[i + 1]
-    else:
+
+    # if last letter is over, break 
+    if (i + 1) >= len(robotpath):
         break
+    letterAfter = robotpath[i + 1]
 
+    # identify the current path to iterate 2 letterAfter based on letter
     currentStringPath = allPossiblePaths[currentLetter]
+    # go into the def, and start inserting letters until letterAfter
     for j in range(0, len(currentStringPath)):
-        if currentStringPath[j] == letterAfter:
-            break
+        if currentStringPath[j] != letterAfter:
+            insertLetterRightHere = i + 1 + quantityOfNumbersInserted
+            robotpathWithAddedLetters = (
+                # from start to here
+                robotpathWithAddedLetters[:insertLetterRightHere] 
+                # insert the letter
+                + currentStringPath[j] 
+                # from letter to end
+                + robotpathWithAddedLetters[insertLetterRightHere:]
+            )
+            # move up
+            quantityOfNumbersInserted += 1
+        # if letterAfter found, break 
         else:
-            numOfSteps += 1
-            continue
+            break
 
-print(numOfSteps)
+
+print("\n")
+
+for i in range(0, len(robotpathWithAddedLetters)):
+    currentLetter = robotpathWithAddedLetters[i]
+                                    # print on same line
+    print(colorOutput(currentLetter), end="")
+
+print("\n")
+print(len(robotpathWithAddedLetters) - 1)
